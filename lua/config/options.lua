@@ -16,7 +16,8 @@ opt.cmdheight = 0
 opt.pumheight = 10
 opt.splitbelow = true
 opt.splitright = true
-vim.o.winborder = 'double'
+vim.o.winborder = 'single'
+opt.pumborder = 'single' -- menu de autocompletar (não segue o winborder)
 
 -- Indentação (por linguagem em ftplugin/)
 opt.expandtab = true
