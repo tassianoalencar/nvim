@@ -4,6 +4,7 @@ return {
   filetypes = {
     "ejs",
     "html",
+    "htmlangular",
     "css",
     "scss",
     "javascript",

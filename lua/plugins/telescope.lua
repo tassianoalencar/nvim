@@ -21,6 +21,9 @@ telescope.setup({
       },
     },
   },
+  extensions = {
+    ['ui-select'] = { require('telescope.themes').get_cursor() },
+  },
   pickers = {
     find_files = {
       find_command = { 'rg', '--files', '--hidden', '--glob', '!**/.git/*' },
@@ -29,6 +32,7 @@ telescope.setup({
 })
 
 pcall(telescope.load_extension, 'fzf')
+pcall(telescope.load_extension, 'ui-select') -- vim.ui.select (code actions etc.) no telescope
 
 local map = vim.keymap.set
 map('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })

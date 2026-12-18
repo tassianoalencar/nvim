@@ -23,24 +23,35 @@ local specs = {
   gh('nvim-tree/nvim-tree.lua'),
   gh('nvim-telescope/telescope.nvim'),
   gh('nvim-telescope/telescope-fzf-native.nvim'),
-  gh('nvim-mini/mini.hipatterns'),
-  gh('nvim-mini/mini.pairs'),
+  gh('nvim-telescope/telescope-ui-select.nvim'),
+  gh('nvim-mini/mini.nvim'),
+  gh('rafamadriz/friendly-snippets'),
   gh('arborist-ts/arborist.nvim'),
+  gh('nvim-treesitter/nvim-treesitter-context'),
+  gh('lewis6991/gitsigns.nvim'),
+  gh('stevearc/conform.nvim'),
+  gh('folke/flash.nvim'),
   gh('rose-pine/neovim'),
   gh('mason-org/mason.nvim'),
+  gh('MeanderingProgrammer/render-markdown.nvim'),
 }
 
 -- install.sh define g:bootstrap para instalar sem perguntar
 vim.pack.add(specs, { confirm = not vim.g.bootstrap })
 
 -- Configuração de cada plugin, em ordem (mason primeiro: põe os LSPs no PATH)
+-- (mini antes de telescope/nvim-tree: o mini.icons faz o papel do nvim-web-devicons)
 local configs = {
   'mason',
   'colorscheme',
+  'mini',
   'telescope',
   'nvim-tree',
   'treesitter',
-  'mini',
+  'gitsigns',
+  'conform',
+  'flash',
+  'render-markdown',
 }
 
 for _, name in ipairs(configs) do

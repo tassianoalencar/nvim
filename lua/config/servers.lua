@@ -9,6 +9,7 @@ M.servers = {
   -- Web
   vtsls = 'vtsls',
   html = 'html-lsp',
+  angularls = 'angular-language-server',
   cssls = 'css-lsp',
   jsonls = 'json-lsp',
   tailwindcss = 'tailwindcss-language-server',
@@ -29,7 +30,9 @@ M.servers = {
 
 -- Ferramentas extras que não são LSP (formatters, linters...)
 M.tools = {
-  'stylua',
+  'stylua',    -- Lua
+  'prettierd', -- JS/TS/CSS/HTML/JSON/Markdown/YAML (usa o prettier do projeto se houver)
+  'shfmt',     -- Shell
 }
 
 local function packages()

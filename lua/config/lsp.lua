@@ -8,6 +8,13 @@ local augroup = vim.api.nvim_create_augroup
 vim.lsp.enable(vim.tbl_keys(require('config.servers').servers))
 vim.lsp.inlay_hint.enable(true)
 
+-- Inlay hints: tipos de parâmetros/variáveis/retorno exibidos no código
+vim.keymap.set('n', '<leader>th', function()
+  local enabled = not vim.lsp.inlay_hint.is_enabled()
+  vim.lsp.inlay_hint.enable(enabled)
+  vim.notify('Inlay hints ' .. (enabled and 'ligados' or 'desligados'))
+end, { desc = 'Toggle inlay hints' })
+
 vim.diagnostic.config({
   virtual_text = true,
   severity_sort = true,
@@ -107,7 +114,6 @@ local function setup_keymaps(buf)
   end
 
   map('n', 'gd', goto_definition, 'Go to definition')
-  map('n', '<leader>cf', vim.lsp.buf.format, 'Code format')
   map('n', '<leader>cr', vim.lsp.buf.rename, 'Code rename')
   map({ 'n', 'x' }, '<leader>ca', code_action, 'Code actions')
   map('n', '<leader>cq', quickfix, 'Quick fix diagnostic')
